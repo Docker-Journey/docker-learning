@@ -54,3 +54,67 @@ Ao listar os contêineres com `docker ps -a`, a coluna `PORTS` exibe a traduçã
 | `0.0.0.0:8080` | O host escuta na porta `8080` em todas as interfaces IPv4 disponíveis (localhost, LAN, Wi-Fi). |
 | `->5000/tcp` | Encaminha o tráfego recebido para a porta `5000` do contêiner via protocolo TCP. |
 | `:::8080->5000/tcp` | Realiza o mesmo redirecionamento de portas para conexões IPv6. |
+
+---
+## Mapeando uma porta - Docker
+
+## Questão
+
+Agora que você aprendeu sobre mapeamento de portas no Docker, 
+seu gerente quer ver se você consegue simplificar os testes de contêiner para a sua equipe.
+
+Como normalmente é preciso manter várias versões do aplicativo, hoje você precisa iniciá-las e encerrá-las individualmente.
+
+Seu gerente pede que você utilize o contêiner `nginx` para os testes.
+
+## Respostas
+
+### 1. Criar o primeiro contêiner – Porta 61000
+
+```bash
+docker run -d -p 61000:80 nginx:1.27-alpine
+```
+2. Criar o segundo contêiner – Porta 61001
+
+```
+docker run -d -p 61001:80 nginx:1.27-alpine
+```
+
+3. Criar o terceiro contêiner - Porta 61002
+
+```
+docker run -d -p 61002:80 nginx:1.27-alpine
+```
+
+4. Verificar se os contêineres estão em execução
+```
+docker ps
+```
+
+Verificar as portas em escuta:
+```
+ss -lnt
+```
+
+Testar o acesso aos contêineres
+```
+curl http://localhost:61000
+curl http://localhost:61001
+curl http://localhost:61002
+```
+
+**Parâmetro e	Significado**
+- docker run:	Cria e inicia um contêiner.
+- -d	Executa o contêiner em segundo plano (detached).
+- -p	Realiza o mapeamento de portas.
+- 61000:80	Porta 61000 do host direcionada à porta 80 do contêiner.
+- nginx:1.27-alpine	Imagem utilizada para criar o contêiner.
+
+Resultado esperado
+| Contêiner | Porta do host | Porta do contêiner |
+|---|---|---|
+| Nginx 1 | 61000 | 80 |
+| Nginx 2 | 61001 | 80 |
+| Nginx 3 | 61002 | 80 |
+
+**Conclusão:** é possível executar três instâncias da mesma imagem Docker simultaneamente, utilizando portas diferentes no host para acessar cada contêiner.
