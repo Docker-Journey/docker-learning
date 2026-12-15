@@ -47,6 +47,15 @@ Para dominar como os containers se comunicam e se isolam, é fundamental conhece
 | **LAN** (*Local Area Network*) | Rede local que conecta computadores em um mesmo espaço físico (casa, escritório, loja). | Um condomínio fechado onde todos os vizinhos se falam localmente. | A rede local do seu computador Ubuntu + VirtualBox. |
 | **VLAN** (*Virtual LAN*) | Uma rede local segmentada via software, isolando grupos de *hosts* mesmo usando a mesma estrutura física. | Dividir um prédio em andares com acesso restrito por crachá. | Redes customizadas do Docker (`docker network create`), que isolam containers de projetos diferentes. |
 
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/42e2ebe6-6b9c-4e15-a901-8782e171b9e3"
+    alt="Imagem"
+    width="500"
+  />
+</p>
+
 ### 🔍 Observação Importante: Interfaces Virtuais no Docker
 Diferente de um cabo Ethernet que você toca com a mão, no Docker quase tudo acontece via **software**:
 * Quando você executa `ip a` no terminal do Ubuntu, verá uma interface chamada **`docker0`**. Ela é uma placa de rede **100% virtual** criada pelo Docker para servir de ponte entre o seu Ubuntu (Host) e o container `stock_app`.
@@ -121,3 +130,32 @@ docker run -d --name stock_app -p 8080:5000 supermarket-api:v1
 - 5000 (Contêiner): Porta onde o Flask está escutando internamente.
 
 O Docker atua como um tradutor: o tráfego que chega em localhost:8080 é encaminhado para a porta 5000 do contêiner.
+
+## 9. Inspecionando IPs e Testando Conectividade no Docker
+
+Cada contêiner recebe seu próprio endereço IP interno em uma interface de rede virtual.
+
+Comandos Úteis no Terminal Linux / Docker
+
+- Ver interfaces de rede e IPs (comando moderno):
+```Bash
+ip addr show
+# Ou filtrado para a interface virtual do Docker:
+ip addr show docker0
+```
+
+- Ver interfaces (comando legado — requer pacote net-tools):
+```
+ifconfig
+```
+
+- Descobrir o IP interno de um contêiner específico:
+```
+docker inspect -f '{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}' stock_app
+```
+
+- Testar conectividade entre hosts/contêineres (ping):
+```
+# Envia exatamente 4 pacotes ICMP (-c 4) para testar resposta:
+ping -c 4 172.17.0.2
+```
