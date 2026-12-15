@@ -42,3 +42,15 @@ docker run -d --name stock_v2 -p 8081:5000 supermarket-api:v1
 docker run -d --name stock_v3 -p 8082:5000 supermarket-api:v1
 ```
 > É possível passar múltiplas flags -p no mesmo comando docker run caso o contêiner exponha mais de um serviço).
+
+### 4. Interpretando a Coluna PORTS no docker ps
+Ao listar os contêineres com `docker ps -a`, a coluna `PORTS` exibe a tradução ativa criada pelo Docker Engine:
+
+```
+0.0.0.0:8080->5000/tcp, :::8080->5000/tcp
+```
+| Trecho | Significado Técnico |
+|---|---|
+| `0.0.0.0:8080` | O host escuta na porta `8080` em todas as interfaces IPv4 disponíveis (localhost, LAN, Wi-Fi). |
+| `->5000/tcp` | Encaminha o tráfego recebido para a porta `5000` do contêiner via protocolo TCP. |
+| `:::8080->5000/tcp` | Realiza o mesmo redirecionamento de portas para conexões IPv6. |
