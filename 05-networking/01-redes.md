@@ -81,3 +81,15 @@ Para que os dados viajem sobre uma rede IP, utilizamos dois protocolos principai
   * *Onde usamos:* APIs REST (Flask), bancos de dados (Oracle), navegação web, transferências de arquivos.
 * **UDP (*User Datagram Protocol*):** Sem conexão e **ultrarrápido**, mas não garante entrega nem ordem dos pacotes. Ideal quando velocidade importa mais que perfeição.
   * *Onde usamos:* Streaming de vídeo/áudio, jogos online, consultas DNS e monitoramento de rede.
+
+## 6. Portas (*Ports*) e Segurança
+
+Enquanto o **IP** identifica o computador (*host*), a **Porta** identifica qual **serviço ou aplicação** específica dentro daquele computador deve receber os dados.
+
+* **Intervalo total:** `0` a `65535`.
+* **Portas Privilegiadas (`0` a `1023`):** Reservadas ao sistema operacional e exigem usuário administrador (`root`) para serem abertas.
+* **Portas Efêmeras / Não-Privilegiadas (`1024` a `65535`):** Podem ser abertas por usuários comuns sem `root`.
+  * *Conexão com o Laboratório:* No projeto `Supermarket Stock API`, usamos as portas `5000` (contêiner) e `8080` (Ubuntu). Por estarem acima de `1024`, conseguimos rodar o contêiner com o usuário sem privilégios **`totvs_user`**, seguindo boas práticas de segurança DevOps.
+* **Conceito de *Listening* ("Ouvir"):** Quando uma aplicação inicia (como o comando `app.run(port=5000)` no Python), ela fica aguardando conexões ativamente naquela porta.
+
+---
