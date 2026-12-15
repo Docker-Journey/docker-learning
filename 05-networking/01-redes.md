@@ -93,3 +93,16 @@ Enquanto o **IP** identifica o computador (*host*), a **Porta** identifica qual 
 * **Conceito de *Listening* ("Ouvir"):** Quando uma aplicação inicia (como o comando `app.run(port=5000)` no Python), ela fica aguardando conexões ativamente naquela porta.
 
 ---
+
+## 7. Protocolos de Aplicação e Portas Padrão
+
+Na camada de aplicação, serviços conhecidos utilizam portas padrão definidas:
+
+| Protocolo | Função | Transporte | Porta Padrão |
+| :--- | :--- | :--- | :--- |
+| **HTTP** | Comunicação Web e APIs (texto plano). | TCP | `80` |
+| **HTTPS** | Comunicação Web segura (criptografada). | TCP | `443` |
+| **SMTP** | Envio e transferência de e-mails. | TCP | `25` |
+| **SNMP** | Monitoramento e gerenciamento de dispositivos de rede. | UDP | `161` |
+
+---
