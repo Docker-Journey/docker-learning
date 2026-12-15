@@ -73,3 +73,11 @@ O **IP (*Internet Protocol*)** é o protocolo responsável por identificar dispo
 
 ---
 
+## 5. Protocolos de Transporte: TCP vs. UDP
+
+Para que os dados viajem sobre uma rede IP, utilizamos dois protocolos principais de transporte:
+
+* **TCP (*Transmission Control Protocol*):** Orientado à conexão e **confiável**. Verifica se todos os pacotes chegaram ao destino, na ordem correta, e reenvia caso algo se perca.
+  * *Onde usamos:* APIs REST (Flask), bancos de dados (Oracle), navegação web, transferências de arquivos.
+* **UDP (*User Datagram Protocol*):** Sem conexão e **ultrarrápido**, mas não garante entrega nem ordem dos pacotes. Ideal quando velocidade importa mais que perfeição.
+  * *Onde usamos:* Streaming de vídeo/áudio, jogos online, consultas DNS e monitoramento de rede.
