@@ -33,3 +33,30 @@ Quando subimos um container, o Docker cria uma **rede virtual (lógica)** dentro
 
 ---
 
+---
+
+## 3. Termos Essenciais de Redes (*Networking Terms*)
+
+Para dominar como os containers se comunicam e se isolam, é fundamental conhecer o vocabulário base de redes e como ele se traduz no ambiente Docker:
+
+| Termo | Significado Clássico | Analogia Simples | Como aparece no Docker / Linux |
+| :--- | :--- | :--- | :--- |
+| **Host** | Qualquer computador, servidor ou dispositivo conectado a uma rede. | Uma casa ou prédio no mapa. | Sua máquina **Ubuntu** (ou cada container, que funciona como um mini-host isolado). |
+| **Rede (*Network*)** | Um grupo de *hosts* interconectados que podem trocar dados entre si. | As ruas que conectam as casas de um bairro. | A rede virtual padrão `bridge` criada pelo Docker para conectar containers. |
+| **Interface** | O ponto de conexão entre um *host* e uma rede (pode ser física ou virtual/software). | O portão de entrada ou a porta da casa. | Placas físicas (`eth0`, `wlan0`) ou virtuais criadas pelo Docker (`docker0`, `veth...`). |
+| **LAN** (*Local Area Network*) | Rede local que conecta computadores em um mesmo espaço físico (casa, escritório, loja). | Um condomínio fechado onde todos os vizinhos se falam localmente. | A rede local do seu computador Ubuntu + VirtualBox. |
+| **VLAN** (*Virtual LAN*) | Uma rede local segmentada via software, isolando grupos de *hosts* mesmo usando a mesma estrutura física. | Dividir um prédio em andares com acesso restrito por crachá. | Redes customizadas do Docker (`docker network create`), que isolam containers de projetos diferentes. |
+
+### 🔍 Observação Importante: Interfaces Virtuais no Docker
+Diferente de um cabo Ethernet que você toca com a mão, no Docker quase tudo acontece via **software**:
+* Quando você executa `ip a` no terminal do Ubuntu, verá uma interface chamada **`docker0`**. Ela é uma placa de rede **100% virtual** criada pelo Docker para servir de ponte entre o seu Ubuntu (Host) e o container `stock_app`.
+* Cada container que sobe ganha sua própria interface virtual interna (geralmente `eth0`), conectada à rede do Docker como se houvesse um cabo virtual ligado entre eles.
+
+> Dica prática para testar no seu terminal agora:
+Se quiser ver isso acontecendo na prática no seu Ubuntu, rode:
+```Bash
+ip a | grep docker0
+```
+
+A gente  verá a interface virtual do Docker ativa e o endereço IP interno dela
+
