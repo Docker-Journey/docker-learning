@@ -24,3 +24,21 @@ Nginx diferentes, todos escutando na porta 5000 (ou 80) internamente sem conflit
 
 - :::8080->5000/tcp: Faz exatamente a mesma tradução para endereços IPv6.
 
+### 1. A Regra de Exclusividade (`IP:Porta`)
+Em qualquer sistema operacional, **apenas um único processo pode escutar em uma mesma combinação de `IP:Porta` ao mesmo tempo** (ex: `10.1.2.3:80`). Se tentarmos rodar duas instâncias da mesma aplicação diretamente no host usando a mesma porta, ocorrerá um erro de conflito (*Address already in use*).
+
+### 2. Como os Contêineres Resolvem Isso?
+Como cada contêiner Docker recebe seu próprio **endereço IP interno exclusivo** na rede virtual, podemos executar múltiplas cópias ou versões diferentes da mesma aplicação simultaneamente, todas escutando na mesma porta interna (ex: porta `5000` ou `80`), sem conflito entre elas.
+
+### 3. Conectando o Mundo Externo com a Flag `-p`
+Para acessar esses serviços a partir do host Ubuntu ou de outros computadores da rede sem precisar decorar o IP interno de cada contêiner, usamos o **Mapeamento de Portas** (também chamado de *Port Forwarding* ou publicação de porta) com a flag **`-p`** no comando `docker run`:
+
+* **Sintaxe:** `-p <PORTA_DO_HOST>:<PORTA_DO_CONTÊINER>`
+
+```bash
+# Exemplo: Mapeando 3 instâncias isoladas para portas livres no Ubuntu
+docker run -d --name stock_v1 -p 8080:5000 supermarket-api:v1
+docker run -d --name stock_v2 -p 8081:5000 supermarket-api:v1
+docker run -d --name stock_v3 -p 8082:5000 supermarket-api:v1
+```
+> É possível passar múltiplas flags -p no mesmo comando docker run caso o contêiner exponha mais de um serviço).
