@@ -106,3 +106,18 @@ Na camada de aplicação, serviços conhecidos utilizam portas padrão definidas
 | **SNMP** | Monitoramento e gerenciamento de dispositivos de rede. | UDP | `161` |
 
 ---
+
+## 8. Docker e Redes (*Port Mapping*)
+
+Por padrão, os contêineres Docker nascem isolados da rede externa.
+Para que um usuário ou sistema externo acesse uma aplicação dentro do contêiner, fazemos o **mapeamento (publicação) de portas** com a flag `-p`:
+
+```bash
+docker run -d --name stock_app -p 8080:5000 supermarket-api:v1
+```
+
+- 8080 (Host Ubuntu): Porta aberta na máquina física/VM.
+
+- 5000 (Contêiner): Porta onde o Flask está escutando internamente.
+
+O Docker atua como um tradutor: o tráfego que chega em localhost:8080 é encaminhado para a porta 5000 do contêiner.
