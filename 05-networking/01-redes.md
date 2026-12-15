@@ -60,3 +60,16 @@ ip a | grep docker0
 
 A gente  verá a interface virtual do Docker ativa e o endereço IP interno dela
 
+---
+
+## 4. Internet Protocol (IPv4 vs. IPv6)
+
+O **IP (*Internet Protocol*)** é o protocolo responsável por identificar dispositivos na rede e rotear pacotes de dados entre diferentes redes.
+
+| Versão | Formato / Capacidade | Situação Atual |
+| :--- | :--- | :--- |
+| **IPv4** | Números de 32 bits (ex: `172.17.0.2`). Suporta ~4,2 bilhões de endereços. | Amplamente usado em redes internas e no Docker, mas com endereços públicos esgotados. |
+| **IPv6** | Hexadecimal de 128 bits (ex: `fe80::42:acff...`). Capacidade praticamente ilimitada. | Criado para resolver o esgotamento do IPv4; em constante implantação. |
+
+---
+
