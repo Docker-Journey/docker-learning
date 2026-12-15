@@ -34,3 +34,14 @@ docker inspect stock_app
 # Ou filtrando apenas o bloco de portas:
 docker inspect --format='{{json .NetworkSettings.Ports}}' stock_app
 ```
+
+**Para não confundir EXPOSE (no Dockerfile) com -p / -P (no docker run), pense na diferença entre documentação e abertura real de passagem:**
+
+- EXPOSE 5000 (no Dockerfile): É como colocar uma placa na porta da sala dizendo "Esta sala atende pelo ramal 5000".
+Ela não abre a porta para a rua sozinha! Serve apenas como um contrato/documentação entre quem criou a imagem (Dev) e quem vai rodar o contêiner (Ops), além de servir de referência caso alguém use a flag -P.
+
+- docker run sem -p nem -P: Se você olhar o docker ps, vai ver 5000/tcp na coluna PORTS (sem a setinha ->). Isso significa que a porta está exposta apenas internamente (outros contêineres na mesma rede Docker até enxergam, mas o seu navegador no Ubuntu não consegue acessar).
+
+- docker run -P (P maiúsculo — Publish All): O Docker lê todas as linhas EXPOSE do Dockerfile e sorteia automaticamente portas altas livres no Ubuntu (ex: 0.0.0.0:32768->5000/tcp ou 55001->8000/tcp). É ótimo para testes rápidos sem se preocupar em escolher portas livres, mas ruim para produção porque a porta muda a cada reinício.
+
+- docker run -p 8080:5000 (p minúsculo — Publish): Você trava manualmente qual porta do Ubuntu (8080) vai apontar para qual porta do contêiner (5000). É o padrão usado em produção e no nosso laboratório Supermarket Stock API.
