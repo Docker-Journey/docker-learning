@@ -81,3 +81,34 @@ Execute docker ps no terminal. Na coluna PORTS, você deve ver o mapeamento:
 ```
 0.0.0.0:9898->7000/tcp, :::9898->7000/tcp
 ```
+
+**Mapeamento efemero**
+
+Depois de configurar algumas instâncias de contêiner com mapeamentos de porta específicos,
+a pessoa de QA do seu time quer saber como mapear automaticamente uma porta efêmera para um contêiner durante os testes.
+Ela quer garantir que várias instâncias de contêiner possam ser mapeadas sem precisar modificar o comando do Docker que está sendo usado.
+
+Instruções
+
+Atualize o Dockerfile para expor a porta 8000, substituindo os caracteres ____.
+
+Reconstrua a imagem com a tag qaserver.
+
+Execute o comando docker adequado para mapear automaticamente o contêiner para uma porta efêmera. Você também pode usar a flag -d para desacoplar o Docker do terminal.
+
+Use o comando docker ps para verificar as portas em uso.
+
+```
+FROM python:3.12-alpine3.19
+
+ENTRYPOINT ["python"]
+
+
+
+# Modify to allow automatic port mapping
+
+____
+
+CMD ["-mhttp.server"] 
+
+```` 
