@@ -45,3 +45,21 @@ Ela não abre a porta para a rua sozinha! Serve apenas como um contrato/document
 - docker run -P (P maiúsculo — Publish All): O Docker lê todas as linhas EXPOSE do Dockerfile e sorteia automaticamente portas altas livres no Ubuntu (ex: 0.0.0.0:32768->5000/tcp ou 55001->8000/tcp). É ótimo para testes rápidos sem se preocupar em escolher portas livres, mas ruim para produção porque a porta muda a cada reinício.
 
 - docker run -p 8080:5000 (p minúsculo — Publish): Você trava manualmente qual porta do Ubuntu (8080) vai apontar para qual porta do contêiner (5000). É o padrão usado em produção e no nosso laboratório Supermarket Stock API.
+
+---
+## Mapeando uma porta do contêiner
+
+Depois de avançar em um projeto com contêineres, sua gerente pede que você torne uma imagem de contêiner 
+acessível a partir de um sistema host específico. Ela quer que você consulte a pessoa de TI do departamento de 
+marketing para descobrir qual porta precisa estar disponível para o aplicativo deles.
+
+
+
+Instruções
+
+
+Use o comando apropriado para disponibilizar a porta 7000 da instância do contêiner na porta 9898 do host, usando a imagem de contêiner nginx:1.27-alpine. Lembre-se de incluir a opção -d para voltar ao prompt de comando. 
+
+```
+docker run -d -p 9898:7000 nginx:1.27-alpine
+```
