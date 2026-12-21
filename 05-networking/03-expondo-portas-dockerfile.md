@@ -63,3 +63,21 @@ Use o comando apropriado para disponibilizar a porta 7000 da instância do cont�
 ```
 docker run -d -p 9898:7000 nginx:1.27-alpine
 ```
+
+**Entendendo cada parte do comando:**
+
+- Cria e inicia um novo contêiner.
+
+docker run
+
+-d (detached): Roda o contêiner em segundo plano e devolve o prompt do terminal imediatamente.
+
+-p 9898:7000: Publica a porta seguindo a ordem <PORTA_DO_HOST>:<PORTA_DO_CONTÊINER> — ou seja, quem acessar a porta 9898 do host será redirecionado para a porta 7000 interna do contêiner.
+
+nginx:1.27-alpine: A imagem de contêiner especificada para subir o serviço.
+
+Como verificar se funcionou:
+Execute docker ps no terminal. Na coluna PORTS, você deve ver o mapeamento:
+```
+0.0.0.0:9898->7000/tcp, :::9898->7000/tcp
+```
