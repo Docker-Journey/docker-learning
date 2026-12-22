@@ -70,3 +70,7 @@ Os 3 Drivers Principais:
 mas arriscado para segurança e sujeito a conflitos de porta.
 
 none: Modo "caixa fechada sem fio" — isola 100% o contêiner da rede (sem IP, sem acesso externo). Excelente para rodar scripts ou imagens desconhecidas/não confiáveis em segurança.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/19f833e4-4188-407c-b6a8-3eb4ef770437" width="400" alt="Arquitetura de Redes Docker" />
+</p>
