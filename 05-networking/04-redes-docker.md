@@ -74,3 +74,35 @@ none: Modo "caixa fechada sem fio" — isola 100% o contêiner da rede (sem IP, 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/19f833e4-4188-407c-b6a8-3eb4ef770437" width="400" alt="Arquitetura de Redes Docker" />
 </p>
+
+Pense nesses 3 drivers de rede como 3 jeitos diferentes de conectar a sua casa (o contêiner) à rua (o servidor Ubuntu):
+
+**1. bridge (O Padrão e Recomendado) — Condomínio Fechado**
+
+É como colocar a API (stock_app) e o  banco (oracle23ai) dentro de um condomínio fechado chamado `supermarket_net`.
+
+**Quem vê quem:** Os moradores do mesmo condomínio conversam entre si o tempo todo. 
+Quem está de fora (outros projetos ou a internet) só entra se você abrir uma portaria (-p 8080:5000).
+
+*O pulo do gato (DNS interno):* Em uma rede bridge que você criou com `docker network create`, os contêineres funcionam como se tivessem a agenda do condomínio. O `stock_app` não precisa saber o número do IP do banco — basta chamar pelo nome oracle23ai. Mesmo que o IP mude quando o contêiner reiniciar, o nome continua funcionando.
+
+**2. host — Sem Muro, Direto na Rua**
+Aqui não existe parede nem rede virtual separada. O contêiner usa diretamente a placa de rede do seu Ubuntu, como se o programa estivesse instalado direto no computador.
+
+Vantagem: Não tem tradução de portas, então pode ser um pouquinho mais rápido em cenários muito específicos.
+
+**Risco:** Como divide tudo com o Ubuntu, você perde o isolamento de segurança. 
+E se dois contêineres tentarem usar a mesma porta (ex: 5000), vai dar erro de conflito.
+
+**3. none — Quarto Trancado Sem Janela**
+O contêiner fica 100% desconectado da rede. Sem IP, sem internet e sem conversar com nenhum outro contêiner.
+
+Para que serve: Ideal para rodar scripts ou imagens desconhecidas/não confiáveis em segurança total, sem risco de vazar dados ou acessar a rede da empresa.
+
+**Resumo rápido:**
+
+- bridge customizada: Conversa segura por nome (é o que você vai usar no dia a dia).
+
+- host: Divide a placa de rede do Ubuntu (sem isolamento).
+
+- none: Zero rede (totalmente isolado).
