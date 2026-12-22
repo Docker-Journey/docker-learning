@@ -16,5 +16,20 @@ para controlar como os contêineres se comunicam entre si, com o host e com a in
 ### 2. Comandos Essenciais de Gerenciamento (`docker network`)
 
 * **Listar todas as redes existentes no host:**
-  ```bash
+```bash
   docker network ls
+```
+Criar uma nova rede (usa o driver bridge por padrão):
+
+```
+docker network create mynetwork
+# Ou especificando o driver explicitamente com -d:
+docker network create -d bridge mynetwork
+
+```
+> Nota: Ao criar, o Docker retorna um ID longo; no docker network ls, ele aparece de forma abreviada — comportamento normal
+
+Remover uma rede específica:
+```
+docker network rm mynetwork
+```
