@@ -1,0 +1,15 @@
+---
+
+## 12. Redes Docker (`docker network`)
+
+Além de expor portas individualmente, o Docker permite criar **redes virtuais gerenciadas por software** 
+para controlar como os contêineres se comunicam entre si, com o host e com a internet.
+
+### 1. Principais Drivers de Rede
+
+| Driver | Comportamento / Isolamento | Caso de Uso Ideal |
+| :--- | :--- | :--- |
+| **`bridge`** *(Padrão)* | Isola os contêineres em uma rede virtual privada. Permite comunicação entre contêineres na mesma `bridge`, acesso à internet e portas mapeadas (`-p`). | Maioria das aplicações web/APIs (ex: `stock_app` conversando com um banco de dados na mesma rede). |
+| **`host`** | Remove o isolamento de rede; o contêiner compartilha diretamente a pilha de rede e as portas do host Ubuntu. | Casos de altíssima performance de rede (exige cuidado redobrado com segurança e conflito de portas). |
+| **`none`** | Isola completamente o contêiner (desativa interfaces de rede externas). | Testes de segurança, *sandboxes* e execução de imagens/aplicativos não confiáveis. |
+
