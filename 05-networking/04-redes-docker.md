@@ -13,3 +13,8 @@ para controlar como os contêineres se comunicam entre si, com o host e com a in
 | **`host`** | Remove o isolamento de rede; o contêiner compartilha diretamente a pilha de rede e as portas do host Ubuntu. | Casos de altíssima performance de rede (exige cuidado redobrado com segurança e conflito de portas). |
 | **`none`** | Isola completamente o contêiner (desativa interfaces de rede externas). | Testes de segurança, *sandboxes* e execução de imagens/aplicativos não confiáveis. |
 
+### 2. Comandos Essenciais de Gerenciamento (`docker network`)
+
+* **Listar todas as redes existentes no host:**
+  ```bash
+  docker network ls
