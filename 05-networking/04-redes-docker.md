@@ -33,3 +33,19 @@ Remover uma rede específica:
 ```
 docker network rm mynetwork
 ```
+## 3. Conectando Contêineres a uma Rede
+
+Existem duas formas de adicionar um contêiner a uma rede Docker:
+
+1. Na criação do contêiner (--network):
+
+```Bash
+docker run -d --name stock_app --network mynetwork supermarket-api:v1
+```
+
+2. Em um contêiner que já existe (docker network connect):
+
+```Bash
+docker network connect mynetwork ubuntu-B
+(Você pode usar tanto o nome quanto o ID do contêiner).
+```
