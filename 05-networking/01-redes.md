@@ -1,6 +1,7 @@
 # Fundamentos de Redes e Redes em Docker
 
-Guia de estudos conectando conceitos clássicos de arquitetura de redes à prática de isolamento e comunicação entre containers Docker.
+Guia de estudos conectando conceitos clássicos de arquitetura de redes à prática de
+isolamento e comunicação entre containers Docker.
 
 ---
 
