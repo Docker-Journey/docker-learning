@@ -38,7 +38,8 @@ Quando subimos um container, o Docker cria uma **rede virtual (lógica)** dentro
 
 ## 3. Termos Essenciais de Redes (*Networking Terms*)
 
-Para dominar como os containers se comunicam e se isolam, é fundamental conhecer o vocabulário base de redes e como ele se traduz no ambiente Docker:
+Para dominar como os containers se comunicam e se isolam, é fundamental conhecer o vocabulário 
+base de redes e como ele se traduz no ambiente Docker:
 
 | Termo | Significado Clássico | Analogia Simples | Como aparece no Docker / Linux |
 | :--- | :--- | :--- | :--- |
