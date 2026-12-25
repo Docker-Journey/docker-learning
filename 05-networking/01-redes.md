@@ -23,7 +23,8 @@ A estrutura de uma rede é dividida em **camadas (ou níveis)**, e o conjunto in
 
 ## 2. Como isso funciona na prática com Docker?
 
-Quando subimos um container, o Docker cria uma **rede virtual (lógica)** dentro do Linux para isolar e conectar as aplicações:
+Quando subimos um container, o Docker cria uma **rede virtual (lógica)** dentro do Linux para isolar 
+e conectar as aplicações:
 
 | Camada / Conceito | Equivalente no nosso Laboratório (`Supermarket Stock API`) |
 | :--- | :--- |
